@@ -174,6 +174,37 @@ footer {
   <p>Les bonnes affaires toute l'année.</p>
   <p>Les prix et disponibilités peuvent évoluer chez les marchands.</p>
 </footer>
+<section id="offres">
+  <h2>Nos offres validées</h2>
+  <div id="liste-offres">
+    <p>Chargement des offres...</p>
+  </div>
+</section>
 
+<script>
+fetch('./offres.json')
+  .then(response => response.json())
+  .then(offres => {
+    const liste = document.getElementById('liste-offres');
+
+    if (offres.length === 0) {
+      liste.innerHTML = '<p>Aucune offre disponible pour le moment.</p>';
+      return;
+    }
+
+    liste.innerHTML = offres.map(offre => `
+      <article>
+        <h3>${offre.nom}</h3>
+        <p>Prix : ${offre.prix} €</p>
+        <p>Réduction : ${offre.reduction} %</p>
+        <a href="${offre.lien}" target="_blank" rel="noopener">Voir l'offre</a>
+      </article>
+    `).join('');
+  })
+  .catch(() => {
+    document.getElementById('liste-offres').textContent =
+      'Impossible de charger les offres.';
+  });
+</script>
 </body>
 </html>
